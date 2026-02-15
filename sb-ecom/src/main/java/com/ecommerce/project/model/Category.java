@@ -1,10 +1,10 @@
 package com.ecommerce.project.model;
 
 public class Category {
-    private Long categoryID;
+    private Long categoryId;
     private String categoryName;
-    public Category(Long categoryID, String categoryName) {
-        this.categoryID = categoryID;
+    public Category(Long categoryId, String categoryName) {
+        this.categoryId = categoryId;
         this.categoryName = categoryName;
 
     }
@@ -15,12 +15,12 @@ public class Category {
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
     }
-    public Long getCategoryID() {
-        return categoryID;
+    public Long getCategoryId() {
+        return categoryId;
     }
 
-    public void setCategoryID(Long categoryID) {
-        this.categoryID = categoryID;
+    public void setCategoryID(Long categoryId) {
+        this.categoryId = categoryId;
     }
 
 
