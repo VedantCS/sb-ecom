@@ -36,7 +36,14 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public String deleteCategory(Long categoryId)
-    { List<Category> categories= categoryRepository.findAll();
+    { Category category=categoryRepository.findById(categoryId)
+            .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Category not found"));
+
+        categoryRepository.delete(category);
+        return "category with idL: "+categoryId+" deleted successfully";
+    }/* above loc optimized the part below:
+        List<Category> categories= categoryRepository.findAll();
+
         Category category=
                 categories.stream()
                 .filter(c->c.getCategoryId().equals(categoryId))
@@ -57,27 +64,23 @@ for(Category c : categories){
     }
 }
 categories.remove(category); but using Streams it just made this shorter and more modern.
- */ if(category==null) return "category not found";
-        categoryRepository.delete(category);
-        return "category with idL: "+categoryId+" deleted successfully";
-    }
+ */
+
 
     @Override
     public Category updateCategory(Category category, Long categoryId) {
-        List<Category> categories= categoryRepository.findAll();
-        Optional<Category> optionalCategory=categories.stream().
-                filter(c->c.getCategoryId().equals(categoryId)).findFirst();
 
-        if(optionalCategory.isPresent()){
-        Category existingCategory=optionalCategory.get();
-        existingCategory.setCategoryName(category.getCategoryName());
-            return categoryRepository.save(existingCategory);
+
+        Category savedCategory=  categoryRepository.findById(categoryId).
+                orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Category Not Found"));
+
+        category.setCategoryID(categoryId);
+        return categoryRepository.save(category);
     }
-        else {
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Category Not Found");
-
-        }
-    }
-
-
+/*
+ OrElseThrow is a method of Optional class which is primarily intended for use as a
+ method return type where there is a clear need to represent "no result," and
+ where using null is likely to cause errors.
+ A variable whose type is Optional should never itself be null; it should always point to an Optional instance.
+*/
 }
